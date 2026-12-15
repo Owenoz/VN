@@ -33,6 +33,17 @@ import Jobs from '../pages/Jobs';
 import Agriculture from '../pages/Agriculture';
 import CreateAgriListing from '../pages/agriculture/CreateAgriListing';
 
+// Additional Pages
+import Create from '../pages/Create';
+import Events from '../pages/Events';
+import Housing from '../pages/Housing';
+import LostFound from '../pages/LostFound';
+import Services from '../pages/Services';
+import Health from '../pages/Health';
+import Education from '../pages/Education';
+import Polls from '../pages/Polls';
+import Notices from '../pages/Notices';
+
 // Phase 6: Messaging
 import Messages from '../pages/Messages';
 import ChatThread from '../pages/ChatThread';
@@ -192,6 +203,61 @@ const AppRoutes = () => {
       <Route path="/agriculture/create" element={
         <ProtectedRoute>
           <MainLayout><CreateAgriListing /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      {/* Additional Community Pages */}
+      <Route path="/create" element={
+        <ProtectedRoute>
+          <MainLayout><Create /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      <Route path="/events" element={
+        <ProtectedRoute>
+          <MainLayout><Events /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      <Route path="/housing" element={
+        <ProtectedRoute>
+          <MainLayout><Housing /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      <Route path="/lost-found" element={
+        <ProtectedRoute>
+          <MainLayout><LostFound /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      <Route path="/services" element={
+        <ProtectedRoute>
+          <MainLayout><Services /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      <Route path="/health" element={
+        <ProtectedRoute>
+          <MainLayout><Health /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      <Route path="/education" element={
+        <ProtectedRoute>
+          <MainLayout><Education /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      <Route path="/polls" element={
+        <ProtectedRoute>
+          <MainLayout><Polls /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      <Route path="/notices" element={
+        <ProtectedRoute>
+          <MainLayout><Notices /></MainLayout>
         </ProtectedRoute>
       } />
 
