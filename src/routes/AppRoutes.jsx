@@ -31,6 +31,7 @@ import Sacco from '../pages/Sacco';
 import Business from '../pages/Business';
 import Jobs from '../pages/Jobs';
 import Agriculture from '../pages/Agriculture';
+import CreateAgriListing from '../pages/agriculture/CreateAgriListing';
 
 // Phase 6: Messaging
 import Messages from '../pages/Messages';
@@ -187,6 +188,25 @@ const AppRoutes = () => {
           <MainLayout><Agriculture /></MainLayout>
         </ProtectedRoute>
       } />
+      
+      <Route path="/agriculture/create" element={
+        <ProtectedRoute>
+          <MainLayout><CreateAgriListing /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      {/* Search and Notifications (placeholder routes) */}
+      <Route path="/search" element={
+        <ProtectedRoute>
+          <MainLayout><Explore /></MainLayout>
+        </ProtectedRoute>
+      } />
+      
+      <Route path="/notifications" element={
+        <ProtectedRoute>
+          <MainLayout><Home /></MainLayout>
+        </ProtectedRoute>
+      } />
 
       {/* Phase 6: Messaging Routes */}
       <Route path="/messages" element={
@@ -229,6 +249,38 @@ const AppRoutes = () => {
       <Route path="/admin/emergency" element={
         <ProtectedRoute>
           <MainLayout><EmergencyAlert /></MainLayout>
+        </ProtectedRoute>
+      } />
+      
+      {/* Admin placeholder routes */}
+      <Route path="/admin/users" element={
+        <ProtectedRoute>
+          <MainLayout><AdminDashboard /></MainLayout>
+        </ProtectedRoute>
+      } />
+      
+      <Route path="/admin/analytics" element={
+        <ProtectedRoute>
+          <MainLayout><AdminDashboard /></MainLayout>
+        </ProtectedRoute>
+      } />
+      
+      <Route path="/admin/verification" element={
+        <ProtectedRoute>
+          <MainLayout><AdminDashboard /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      {/* Boda additional routes */}
+      <Route path="/boda/riders" element={
+        <ProtectedRoute>
+          <MainLayout><BodaHome /></MainLayout>
+        </ProtectedRoute>
+      } />
+      
+      <Route path="/boda/register-rider" element={
+        <ProtectedRoute>
+          <MainLayout><RiderDashboard /></MainLayout>
         </ProtectedRoute>
       } />
 
