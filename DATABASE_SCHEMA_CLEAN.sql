@@ -3,8 +3,17 @@
 -- Run this ENTIRE script in your Supabase SQL Editor
 
 -- =====================================================
--- STEP 1: DROP ALL EXISTING TABLES
+-- STEP 1: DROP ALL EXISTING TABLES, TRIGGERS, AND FUNCTIONS
 -- =====================================================
+
+-- Drop existing trigger first (if it exists)
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+
+-- Drop existing functions
+DROP FUNCTION IF EXISTS public.handle_new_user() CASCADE;
+DROP FUNCTION IF EXISTS update_updated_at_column() CASCADE;
+
+-- Drop all tables
 DROP TABLE IF EXISTS verification_requests CASCADE;
 DROP TABLE IF EXISTS user_activity_log CASCADE;
 DROP TABLE IF EXISTS emergency_alerts CASCADE;
