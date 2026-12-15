@@ -30,9 +30,9 @@ const Welcome = () => {
   return (
     <div className="welcome-page">
       <div className="welcome-hero">
-        <h2 className="welcome-title">Welcome to Village Connect</h2>
+        <h2 className="welcome-title">Welcome to Kibiri Connect</h2>
         <p className="welcome-subtitle">
-          The digital home of Kibiri. Connect, discover, and grow with your community.
+          Your Digital Village. Connect, discover, and grow with our community.
         </p>
       </div>
 

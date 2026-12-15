@@ -1,10 +1,11 @@
 // Village Connect Configuration Constants
 
 // Application Metadata
-export const APP_NAME = 'Village Connect';
-export const APP_TAGLINE = 'OUR VILLAGE. OUR VOICE. OUR FUTURE.';
+export const APP_NAME = 'Kibiri Connect';
+export const APP_SHORT_NAME = 'Kibiri';
+export const APP_TAGLINE = 'Our Village. Our Voice. Our Future.';
 export const APP_VERSION = '2.0.0';
-export const APP_DESCRIPTION = 'Digital Community Platform for Kibiri, Uganda';
+export const APP_DESCRIPTION = 'Your Digital Village - Connecting Kibiri Community';
 
 // Default Village
 export const DEFAULT_VILLAGE = 'Kibiri';
