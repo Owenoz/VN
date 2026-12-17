@@ -33,14 +33,28 @@ const Create = () => {
     setLoading(true);
 
     try {
+      // Get the default Kibiri village if user doesn't have village_id
+      let villageId = profile?.village_id;
+      
+      if (!villageId) {
+        const { data: kibiriVillage } = await supabase
+          .from('villages')
+          .select('id')
+          .eq('slug', 'kibiri')
+          .single();
+        
+        villageId = kibiriVillage?.id;
+      }
+
       const { data, error } = await supabase
         .from('posts')
         .insert([{
           user_id: user.id,
-          village_id: profile.village_id,
+          village_id: villageId,
           content: content.trim(),
           post_type: postType,
           images: images,
+          visibility: 'public',
           status: 'published'
         }])
         .select(`
@@ -55,13 +69,16 @@ const Create = () => {
         `)
         .single();
 
-      if (error) throw error;
+      if (error) {
+        console.error('Supabase error:', error);
+        throw error;
+      }
 
       // Success - redirect to home
       navigate('/', { state: { newPost: data } });
     } catch (error) {
       console.error('Error creating post:', error);
-      alert('Failed to create post. Please try again.');
+      alert(`Failed to create post: ${error.message}`);
     } finally {
       setLoading(false);
     }

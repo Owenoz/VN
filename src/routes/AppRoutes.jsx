@@ -43,6 +43,7 @@ import Health from '../pages/Health';
 import Education from '../pages/Education';
 import Polls from '../pages/Polls';
 import Notices from '../pages/Notices';
+import VillageLeaders from '../pages/VillageLeaders';
 
 // Phase 6: Messaging
 import Messages from '../pages/Messages';
@@ -258,6 +259,12 @@ const AppRoutes = () => {
       <Route path="/notices" element={
         <ProtectedRoute>
           <MainLayout><Notices /></MainLayout>
+        </ProtectedRoute>
+      } />
+
+      <Route path="/village-leaders" element={
+        <ProtectedRoute>
+          <MainLayout><VillageLeaders /></MainLayout>
         </ProtectedRoute>
       } />
 

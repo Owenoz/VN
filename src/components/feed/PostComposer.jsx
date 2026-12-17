@@ -23,14 +23,28 @@ const PostComposer = ({ onPostCreated }) => {
     setError('');
 
     try {
+      // Get the default Kibiri village if user doesn't have village_id
+      let villageId = profile?.village_id;
+      
+      if (!villageId) {
+        const { data: kibiriVillage } = await supabase
+          .from('villages')
+          .select('id')
+          .eq('slug', 'kibiri')
+          .single();
+        
+        villageId = kibiriVillage?.id;
+      }
+
       const { data, error } = await supabase
         .from('posts')
         .insert([
           {
             user_id: user.id,
-            village_id: profile.village_id,
+            village_id: villageId,
             content: content.trim(),
             post_type: 'regular',
+            visibility: 'public',
             status: 'published'
           }
         ])
@@ -46,7 +60,10 @@ const PostComposer = ({ onPostCreated }) => {
         `)
         .single();
 
-      if (error) throw error;
+      if (error) {
+        console.error('Supabase error:', error);
+        throw error;
+      }
 
       setContent('');
       if (onPostCreated) {
@@ -54,7 +71,7 @@ const PostComposer = ({ onPostCreated }) => {
       }
     } catch (error) {
       console.error('Error creating post:', error);
-      setError('Failed to create post. Please try again.');
+      setError(error.message || 'Failed to create post. Please try again.');
     } finally {
       setLoading(false);
     }
